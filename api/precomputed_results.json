@@ -1,0 +1,98 @@
+{
+  "the little schoolhouse stood empty": {
+    "ground_truth": "the little schoolhouse stood empty",
+    "base_text": "valet is cool house. it's too empty.",
+    "sawtak_text": "the little schoolhouse stood empty",
+    "base_html": "<span class=\"error\">valet is cool house. it's too empty.</span>",
+    "sawtak_html": "<span class=\"correct\">the little schoolhouse stood empty</span>",
+    "base_wer": 140,
+    "sawtak_wer": 0,
+    "verdict_class": "perfect",
+    "verdict_text": "PERFECT MATCH",
+    "audio_path": "audio/0163.wav"
+  },
+  "one validated acts of school districts": {
+    "ground_truth": "one validated acts of school districts",
+    "base_text": "one validated act of good day spirit.",
+    "sawtak_text": "one valedictated acts of grudaceous spirits",
+    "base_html": "<span class=\"\">one validated</span> <span class=\"error\">act</span> <span class=\"\">of</span> <span class=\"error\">good day spirit.</span>",
+    "sawtak_html": "<span class=\"correct\">one</span> <span class=\"warn\">valedictated</span> <span class=\"correct\">acts of</span> <span class=\"warn\">grudaceous spirits</span>",
+    "base_wer": 67,
+    "sawtak_wer": 50,
+    "verdict_class": "better",
+    "verdict_text": "25% IMPROVEMENT",
+    "audio_path": "audio/0027.wav"
+  },
+  "before thursday's exam review every formula": {
+    "ground_truth": "before thursday's exam review every formula",
+    "base_text": "before the third date exam, reveal every formula.",
+    "sawtak_text": "before studies dates exam reveal every formula",
+    "base_html": "<span class=\"\">before</span> <span class=\"error\">the third date exam, reveal</span> <span class=\"\">every</span> <span class=\"error\">formula.</span>",
+    "sawtak_html": "<span class=\"correct\">before</span> <span class=\"warn\">studies dates</span> <span class=\"correct\">exam</span> <span class=\"warn\">reveal</span> <span class=\"correct\">every formula</span>",
+    "base_wer": 100,
+    "sawtak_wer": 50,
+    "verdict_class": "better",
+    "verdict_text": "50% IMPROVEMENT",
+    "audio_path": "audio/0189.wav"
+  },
+  "usually minus several buttons": {
+    "ground_truth": "usually minus several buttons",
+    "base_text": "easy to mine yourself with buttons.",
+    "sawtak_text": "easy to minus several buttons",
+    "base_html": "<span class=\"error\">easy to mine yourself with buttons.</span>",
+    "sawtak_html": "<span class=\"warn\">easy to</span> <span class=\"correct\">minus several buttons</span>",
+    "base_wer": 150,
+    "sawtak_wer": 50,
+    "verdict_class": "better",
+    "verdict_text": "67% IMPROVEMENT",
+    "audio_path": "audio/0061.wav"
+  },
+  "we rode horseback to the farm": {
+    "ground_truth": "we rode horseback to the farm",
+    "base_text": "we load horse back to that farm.",
+    "sawtak_text": "we load her horse back to the farm",
+    "base_html": "<span class=\"\">we</span> <span class=\"error\">load horse back</span> <span class=\"\">to</span> <span class=\"error\">that farm.</span>",
+    "sawtak_html": "<span class=\"correct\">we</span> <span class=\"warn\">load her horse back</span> <span class=\"correct\">to the farm</span>",
+    "base_wer": 83,
+    "sawtak_wer": 67,
+    "verdict_class": "better",
+    "verdict_text": "19% IMPROVEMENT",
+    "audio_path": "audio/0182.wav"
+  },
+  "explore": {
+    "ground_truth": "explore",
+    "base_text": "x glowl",
+    "sawtak_text": "explore",
+    "base_html": "<span class=\"error\">x glowl</span>",
+    "sawtak_html": "<span class=\"correct\">explore</span>",
+    "base_wer": 200,
+    "sawtak_wer": 0,
+    "verdict_class": "perfect",
+    "verdict_text": "PERFECT MATCH",
+    "audio_path": "audio/0005.wav"
+  },
+  "chop": {
+    "ground_truth": "chop",
+    "base_text": "chew!",
+    "sawtak_text": "chop",
+    "base_html": "<span class=\"error\">chew!</span>",
+    "sawtak_html": "<span class=\"correct\">chop</span>",
+    "base_wer": 100,
+    "sawtak_wer": 0,
+    "verdict_class": "perfect",
+    "verdict_text": "PERFECT MATCH",
+    "audio_path": "audio/0224.wav"
+  },
+  "feet": {
+    "ground_truth": "feet",
+    "base_text": "fit",
+    "sawtak_text": "feet",
+    "base_html": "<span class=\"error\">fit</span>",
+    "sawtak_html": "<span class=\"correct\">feet</span>",
+    "base_wer": 100,
+    "sawtak_wer": 0,
+    "verdict_class": "perfect",
+    "verdict_text": "PERFECT MATCH",
+    "audio_path": "audio/0011.wav"
+  }
+}
