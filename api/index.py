@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-SAWTAK Demo - Vercel Deployment
+SAWTAK Demo - Vercel Deployment v2
 """
 import json
 import base64
@@ -23,6 +23,20 @@ with open(results_path, 'r', encoding='utf-8') as f:
 SAMPLE_LIST = list(PRECOMPUTED.keys())
 
 app = Flask(__name__)
+
+# Middleware to handle Vercel's /api prefix
+class StripApiPrefix:
+    def __init__(self, app):
+        self.app = app
+    def __call__(self, environ, start_response):
+        path = environ.get('PATH_INFO', '')
+        if path.startswith('/api/index'):
+            environ['PATH_INFO'] = path.replace('/api/index', '', 1) or '/'
+        elif path.startswith('/api'):
+            environ['PATH_INFO'] = path.replace('/api', '', 1) or '/'
+        return self.app(environ, start_response)
+
+app.wsgi_app = StripApiPrefix(app.wsgi_app)
 
 HTML_TEMPLATE = '''
 <!DOCTYPE html>
@@ -694,9 +708,9 @@ HTML_TEMPLATE = '''
             <img src="data:image/png;base64,{{ logo }}" class="logo" alt="SAWTAK">
             <p class="tagline">Your Voice, Understood</p>
             <div class="stats">
-                <div class="stat"><span class="stat-num">45%</span><span class="stat-lbl">More Accurate</span></div>
-                <div class="stat"><span class="stat-num">5 min</span><span class="stat-lbl">Enrollment</span></div>
-                <div class="stat"><span class="stat-num">28.9%</span><span class="stat-lbl">Sentence WER</span></div>
+                <div class="stat"><span class="stat-num">~80%</span><span class="stat-lbl">More Accurate</span></div>
+                <div class="stat"><span class="stat-num">10 min</span><span class="stat-lbl">Enrollment</span></div>
+                <div class="stat"><span class="stat-num">13.1%</span><span class="stat-lbl">Sentence WER</span></div>
             </div>
             <button class="btn" onclick="goToPage(1)">START DEMO</button>
         </div>
@@ -718,7 +732,7 @@ HTML_TEMPLATE = '''
                     <div class="choice-icon">🎤</div>
                     <div class="choice-title">Record Your Voice</div>
                     <div class="choice-desc">Record 30 sentences to train a personalized model for your unique voice</div>
-                    <div class="choice-badge">~5 minutes</div>
+                    <div class="choice-badge">~10 minutes</div>
                 </div>
                 <div class="choice-card" onclick="selectDemo()">
                     <div class="choice-icon">👤</div>
@@ -735,8 +749,8 @@ HTML_TEMPLATE = '''
                         <div class="speaker-name">Speaker M05</div>
                         <div class="speaker-info">TORGO Database - Dysarthric Speech</div>
                         <div class="info-grid">
-                            <div class="info-item"><span class="info-num">101</span><span class="info-lbl">Train Samples</span></div>
-                            <div class="info-item"><span class="info-num">5 min</span><span class="info-lbl">Audio Data</span></div>
+                            <div class="info-item"><span class="info-num">150</span><span class="info-lbl">Train Samples</span></div>
+                            <div class="info-item"><span class="info-num">10 min</span><span class="info-lbl">Audio Data</span></div>
                             <div class="info-item"><span class="info-num">26</span><span class="info-lbl">Test Sentences</span></div>
                         </div>
                     </div>
@@ -863,7 +877,7 @@ HTML_TEMPLATE = '''
             document.getElementById('choiceBackBtn').style.display = 'none';
             document.getElementById('demoInfo').classList.add('visible');
             document.getElementById('demoMessage').innerHTML =
-                'Model fine-tuned using only <strong>5 minutes</strong> of enrollment data.';
+                'Model fine-tuned using only <strong>10 minutes</strong> of enrollment data.';
         }
 
         function resetChoice() {
@@ -958,6 +972,8 @@ HTML_TEMPLATE = '''
 def index():
     return render_template_string(HTML_TEMPLATE, logo=logo_base64, samples=SAMPLE_LIST)
 
+@app.route('/', methods=['POST'])
+@app.route('/transcribe', methods=['POST'])
 @app.route('/api/transcribe', methods=['POST'])
 def transcribe():
     data = request.json
